@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Logic", targets: ["Logic"]),
-
-        .library(name: "Logic Foundation Integration", targets: ["Logic Foundation Integration"]),
-        .library(name: "Logic Test Support", targets: ["Logic Test Support"]),
+        .library(name: "Logic", targets: ["Logic"])
     ],
     dependencies: [],
     targets: [
@@ -24,26 +21,10 @@ let package = Package(
             dependencies: [],
             path: "Sources/Logic"
         ),
-
-        .target(
-            name: "Logic Foundation Integration",
-            dependencies: [
-                .target(name: "Logic")
-            ],
-            path: "Sources/Logic Foundation Integration"
-        ),
-        .target(
-            name: "Logic Test Support",
-            dependencies: [
-                .target(name: "Logic")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Logic Tests",
             dependencies: [
-                .target(name: "Logic"),
-                .target(name: "Logic Test Support"),
+                .target(name: "Logic")
             ],
             path: "Tests/Logic Tests"
         ),

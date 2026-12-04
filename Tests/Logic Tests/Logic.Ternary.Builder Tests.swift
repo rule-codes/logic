@@ -371,38 +371,38 @@ extension `Logic.Ternary.Builder Tests`.`Ternary builders combine expressions us
 
         @Test
         func `The all builder preserves an optional Boolean expression`() {
-            let result = Logic.Ternary.Builder<Bool?>.All.buildExpression(true as Bool?)
+            let result = Logic.Ternary.All.Builder<Bool?>.buildExpression(true as Bool?)
             #expect(result == .some(true))
         }
 
         @Test
         func `The all builder lifts a Boolean expression to an optional value`() {
-            let result = Logic.Ternary.Builder<Bool?>.All.buildExpression(true)
+            let result = Logic.Ternary.All.Builder<Bool?>.buildExpression(true)
             #expect(result == .some(true))
         }
 
         @Test
         func `The all builder combines accumulated expressions with conjunction`() {
 
-            let r1 = Logic.Ternary.Builder<Bool?>.All.buildPartialBlock(
+            let r1 = Logic.Ternary.All.Builder<Bool?>.buildPartialBlock(
                 accumulated: true,
                 next: true
             )
             #expect(r1 == .some(true))
 
-            let r2 = Logic.Ternary.Builder<Bool?>.All.buildPartialBlock(
+            let r2 = Logic.Ternary.All.Builder<Bool?>.buildPartialBlock(
                 accumulated: true,
                 next: false
             )
             #expect(r2 == .some(false))
 
-            let r3 = Logic.Ternary.Builder<Bool?>.All.buildPartialBlock(
+            let r3 = Logic.Ternary.All.Builder<Bool?>.buildPartialBlock(
                 accumulated: true,
                 next: nil
             )
             #expect(r3 == nil)
 
-            let r4 = Logic.Ternary.Builder<Bool?>.All.buildPartialBlock(
+            let r4 = Logic.Ternary.All.Builder<Bool?>.buildPartialBlock(
                 accumulated: nil,
                 next: false
             )
@@ -412,25 +412,25 @@ extension `Logic.Ternary.Builder Tests`.`Ternary builders combine expressions us
         @Test
         func `The any builder combines accumulated expressions with disjunction`() {
 
-            let r1 = Logic.Ternary.Builder<Bool?>.`Any`.buildPartialBlock(
+            let r1 = Logic.Ternary.`Any`.Builder<Bool?>.buildPartialBlock(
                 accumulated: false,
                 next: false
             )
             #expect(r1 == .some(false))
 
-            let r2 = Logic.Ternary.Builder<Bool?>.`Any`.buildPartialBlock(
+            let r2 = Logic.Ternary.`Any`.Builder<Bool?>.buildPartialBlock(
                 accumulated: false,
                 next: true
             )
             #expect(r2 == .some(true))
 
-            let r3 = Logic.Ternary.Builder<Bool?>.`Any`.buildPartialBlock(
+            let r3 = Logic.Ternary.`Any`.Builder<Bool?>.buildPartialBlock(
                 accumulated: false,
                 next: nil
             )
             #expect(r3 == nil)
 
-            let r4 = Logic.Ternary.Builder<Bool?>.`Any`.buildPartialBlock(
+            let r4 = Logic.Ternary.`Any`.Builder<Bool?>.buildPartialBlock(
                 accumulated: nil,
                 next: true
             )
@@ -440,13 +440,13 @@ extension `Logic.Ternary.Builder Tests`.`Ternary builders combine expressions us
         @Test
         func `The none builder negates its final result and preserves unknown`() {
 
-            let r1 = Logic.Ternary.Builder<Bool?>.None.buildFinalResult(true)
+            let r1 = Logic.Ternary.None.Builder<Bool?>.buildFinalResult(true)
             #expect(r1 == .some(false))
 
-            let r2 = Logic.Ternary.Builder<Bool?>.None.buildFinalResult(false)
+            let r2 = Logic.Ternary.None.Builder<Bool?>.buildFinalResult(false)
             #expect(r2 == .some(true))
 
-            let r3 = Logic.Ternary.Builder<Bool?>.None.buildFinalResult(nil)
+            let r3 = Logic.Ternary.None.Builder<Bool?>.buildFinalResult(nil)
             #expect(r3 == nil)
         }
     }
