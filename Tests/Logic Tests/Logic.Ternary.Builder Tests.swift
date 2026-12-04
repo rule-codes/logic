@@ -1,8 +1,6 @@
 import Logic
 import Testing
 
-@testable import Logic
-
 enum `Logic.Ternary.Builder Tests` {}
 
 extension `Logic.Ternary.Builder Tests` {

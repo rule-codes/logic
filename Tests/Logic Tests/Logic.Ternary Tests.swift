@@ -1,8 +1,6 @@
 import Logic
 import Testing
 
-@testable import Logic
-
 enum Case {}
 
 extension Case {
