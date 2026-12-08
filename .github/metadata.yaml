@@ -1,8 +1,0 @@
-description: "Classical and three-valued Strong Kleene logic operators and result builders for Bool? in Swift."
-topics:
-  - primitives
-  - logic
-homepage: "https://rule.codes"
-readme:
-  family: E
-class: atom
