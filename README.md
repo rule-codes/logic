@@ -1,6 +1,6 @@
 # logic
 
-Use this package when a condition can be true, false or not yet known, and the unknown case must carry through the computation instead of being forced to a Boolean early. Start from `Logic.Ternary`, whose operations work on `Bool?` (with `nil` as unknown) and on any type conforming to `Logic.Ternary.Protocol`; the builders `Logic.Ternary.Builder<T>.All`, `Logic.Ternary.Builder<T>.Any` and `Logic.Ternary.Builder<T>.None` fold a block of conditions into one. When every value is always known, use `Bool`. When the condition is a reusable test over values, use swift-predicate, which evaluates to this package's ternary values when the input is missing.
+Use this package when a condition can be true, false or not yet known, and the unknown case must carry through the computation instead of being forced to a Boolean early. Start from `Logic.Ternary`, whose operations work on `Bool?` (with `nil` as unknown) and on any type conforming to `Logic.Ternary.Protocol`; the builders `Logic.Ternary.Builder<T>.All`, `Logic.Ternary.Builder<T>.Any` and `Logic.Ternary.Builder<T>.None` fold a block of conditions into one. When every value is always known, use `Bool`. When the condition is a reusable test over values, use predicate, which evaluates to this package's ternary values when the input is missing.
 
 ## Laws
 
