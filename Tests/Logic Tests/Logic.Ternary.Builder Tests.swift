@@ -1,4 +1,5 @@
 import Logic
+import Logic_Ternary_Builder
 import Testing
 
 enum `Logic.Ternary.Builder Tests` {}

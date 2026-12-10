@@ -37,19 +37,4 @@ extension Swift::Optional where Wrapped == Bool {
 
     @inlinable
     public var isUnknown: Bool { self == nil }
-
-    @inlinable
-    public static func all(@Logic.Ternary.Builder<Bool?>.All _ builder: () -> Bool?) -> Bool? {
-        builder()
-    }
-
-    @inlinable
-    public static func any(@Logic.Ternary.Builder<Bool?>.`Any` _ builder: () -> Bool?) -> Bool? {
-        builder()
-    }
-
-    @inlinable
-    public static func none(@Logic.Ternary.Builder<Bool?>.None _ builder: () -> Bool?) -> Bool? {
-        builder()
-    }
 }

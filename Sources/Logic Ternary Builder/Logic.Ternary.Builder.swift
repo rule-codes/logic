@@ -1,8 +1,11 @@
+public import Logic
+
 extension Logic.Ternary {
 
+    @frozen
     public enum Builder<T: Logic.Ternary.`Protocol`> {
 
-        @resultBuilder
+        @frozen @resultBuilder
         public enum All {
 
             @inlinable
@@ -19,14 +22,6 @@ extension Logic.Ternary {
             public static func buildPartialBlock(first: T) -> T {
                 first
             }
-
-            @inlinable
-            public static func buildPartialBlock(first: Void) -> T {
-                .true
-            }
-
-            @inlinable
-            public static func buildPartialBlock(first: Never) -> T {}
 
             @inlinable
             public static func buildPartialBlock(accumulated: T, next: T) -> T {
@@ -80,7 +75,7 @@ extension Logic.Ternary {
             }
         }
 
-        @resultBuilder
+        @frozen @resultBuilder
         public enum `Any` {
 
             @inlinable
@@ -97,14 +92,6 @@ extension Logic.Ternary {
             public static func buildPartialBlock(first: T) -> T {
                 first
             }
-
-            @inlinable
-            public static func buildPartialBlock(first: Void) -> T {
-                .false
-            }
-
-            @inlinable
-            public static func buildPartialBlock(first: Never) -> T {}
 
             @inlinable
             public static func buildPartialBlock(accumulated: T, next: T) -> T {
@@ -158,7 +145,7 @@ extension Logic.Ternary {
             }
         }
 
-        @resultBuilder
+        @frozen @resultBuilder
         public enum None {
 
             @inlinable
@@ -175,14 +162,6 @@ extension Logic.Ternary {
             public static func buildPartialBlock(first: T) -> T {
                 first
             }
-
-            @inlinable
-            public static func buildPartialBlock(first: Void) -> T {
-                .false
-            }
-
-            @inlinable
-            public static func buildPartialBlock(first: Never) -> T {}
 
             @inlinable
             public static func buildPartialBlock(accumulated: T, next: T) -> T {
@@ -262,6 +241,24 @@ extension Logic.Ternary {
 
     @inlinable
     public static func none<T: `Protocol`>(@Builder<T>.None _ builder: () -> T) -> T {
+        builder()
+    }
+}
+
+extension Swift::Optional where Wrapped == Bool {
+
+    @inlinable
+    public static func all(@Logic.Ternary.Builder<Bool?>.All _ builder: () -> Bool?) -> Bool? {
+        builder()
+    }
+
+    @inlinable
+    public static func any(@Logic.Ternary.Builder<Bool?>.`Any` _ builder: () -> Bool?) -> Bool? {
+        builder()
+    }
+
+    @inlinable
+    public static func none(@Logic.Ternary.Builder<Bool?>.None _ builder: () -> Bool?) -> Bool? {
         builder()
     }
 }

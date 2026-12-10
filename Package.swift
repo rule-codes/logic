@@ -12,7 +12,9 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Logic", targets: ["Logic"])
+        .library(name: "Logic", targets: ["Logic"]),
+        .library(name: "Logic Ternary Builder", targets: ["Logic Ternary Builder"]),
+        .library(name: "Logic Test Support", targets: ["Logic Test Support"]),
     ],
     dependencies: [],
     targets: [
@@ -21,10 +23,27 @@ let package = Package(
             dependencies: [],
             path: "Sources/Logic"
         ),
+        .target(
+            name: "Logic Ternary Builder",
+            dependencies: [
+                .target(name: "Logic")
+            ],
+            path: "Sources/Logic Ternary Builder"
+        ),
+        .target(
+            name: "Logic Test Support",
+            dependencies: [
+                .target(name: "Logic"),
+                .target(name: "Logic Ternary Builder"),
+            ],
+            path: "Tests/Support"
+        ),
         .testTarget(
             name: "Logic Tests",
             dependencies: [
-                .target(name: "Logic")
+                .target(name: "Logic"),
+                .target(name: "Logic Ternary Builder"),
+                .target(name: "Logic Test Support"),
             ],
             path: "Tests/Logic Tests"
         ),

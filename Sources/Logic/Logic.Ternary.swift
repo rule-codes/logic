@@ -1,5 +1,6 @@
 extension Logic {
 
+    @frozen
     public enum Ternary {}
 }
 
@@ -48,48 +49,6 @@ extension Logic.Ternary {
 extension Logic.Ternary {
 
     @inlinable
-    public static func and<E: Swift::Error, T: `Protocol`>(
-        _ lhs: T,
-        _ rhs: @autoclosure () throws(E) -> T
-    ) throws(E) -> T {
-        if T.from(lhs) == .some(false) { return .false }
-        return _and(lhs, try rhs())
-    }
-}
-
-@inlinable
-public func && <E: Swift::Error, T: Logic.Ternary.`Protocol`>(
-    lhs: T,
-    rhs: @autoclosure () throws(E) -> T
-) throws(E) -> T {
-    if T.from(lhs) == .some(false) { return .false }
-    return Logic.Ternary._and(lhs, try rhs())
-}
-
-extension Logic.Ternary {
-
-    @inlinable
-    public static func or<E: Swift::Error, T: `Protocol`>(
-        _ lhs: T,
-        _ rhs: @autoclosure () throws(E) -> T
-    ) throws(E) -> T {
-        if T.from(lhs) == .some(true) { return .true }
-        return _or(lhs, try rhs())
-    }
-}
-
-@inlinable
-public func || <E: Swift::Error, T: Logic.Ternary.`Protocol`>(
-    lhs: T,
-    rhs: @autoclosure () throws(E) -> T
-) throws(E) -> T {
-    if T.from(lhs) == .some(true) { return .true }
-    return Logic.Ternary._or(lhs, try rhs())
-}
-
-extension Logic.Ternary {
-
-    @inlinable
     public static func not<T: `Protocol`>(_ value: T) -> T {
         switch T.from(value) {
         case true: return .false
@@ -120,61 +79,7 @@ public func ^ <T: Logic.Ternary.`Protocol`>(lhs: T, rhs: T) -> T {
 
 infix operator !&& : LogicalConjunctionPrecedence
 
-extension Logic.Ternary {
-
-    @inlinable
-    public static func nand<E: Swift::Error, T: `Protocol`>(
-        _ lhs: T,
-        _ rhs: @autoclosure () throws(E) -> T
-    ) throws(E) -> T {
-        if T.from(lhs) == .some(false) { return .true }
-        return _nand(lhs, try rhs())
-    }
-}
-
-@inlinable
-public func !&& <E: Swift::Error, T: Logic.Ternary.`Protocol`>(
-    lhs: T,
-    rhs: @autoclosure () throws(E) -> T
-) throws(E) -> T {
-    if T.from(lhs) == .some(false) { return .true }
-    return Logic.Ternary._nand(lhs, try rhs())
-}
-
 infix operator !|| : LogicalDisjunctionPrecedence
-
-extension Logic.Ternary {
-
-    @inlinable
-    public static func nor<E: Swift::Error, T: `Protocol`>(
-        _ lhs: T,
-        _ rhs: @autoclosure () throws(E) -> T
-    ) throws(E) -> T {
-        if T.from(lhs) == .some(true) { return .false }
-        return _nor(lhs, try rhs())
-    }
-}
-
-@inlinable
-public func !|| <E: Swift::Error, T: Logic.Ternary.`Protocol`>(
-    lhs: T,
-    rhs: @autoclosure () throws(E) -> T
-) throws(E) -> T {
-    if T.from(lhs) == .some(true) { return .false }
-    return Logic.Ternary._nor(lhs, try rhs())
-}
-
-extension Logic.Ternary {
-
-    @inlinable
-    public static func implies<E: Swift::Error, T: `Protocol`>(
-        _ lhs: T,
-        _ rhs: @autoclosure () throws(E) -> T
-    ) throws(E) -> T {
-        if T.from(lhs) == .some(false) { return .true }
-        return _implies(lhs, try rhs())
-    }
-}
 
 extension Logic.Ternary {
 
