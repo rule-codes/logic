@@ -13,9 +13,15 @@
         static let ternaryComponents: [Bool?] = [true, nil, false]
 
         @Test
-        func `Logic.Ternary.Builder.All.buildExpression(_:)`() {
-            Self.record("Logic.Ternary.Builder.All.buildExpression(_:)", expected: 0) {
+        func `Logic.Ternary.Builder.All.buildExpression(_: T)`() {
+            Self.record("Logic.Ternary.Builder.All.buildExpression(_: T)", expected: 0) {
                 Benchmark.consume(Logic.Ternary.Builder<Bool?>.All.buildExpression(Self.ternaryUnknown))
+            }
+        }
+
+        @Test
+        func `Logic.Ternary.Builder.All.buildExpression(_: Bool)`() {
+            Self.record("Logic.Ternary.Builder.All.buildExpression(_: Bool)", expected: 0) {
                 Benchmark.consume(Logic.Ternary.Builder<Bool?>.All.buildExpression(Self.ternaryFlag))
             }
         }
@@ -77,9 +83,15 @@
         }
 
         @Test
-        func `Logic.Ternary.Builder.Any.buildExpression(_:)`() {
-            Self.record("Logic.Ternary.Builder.`Any`.buildExpression(_:)", expected: 0) {
+        func `Logic.Ternary.Builder.Any.buildExpression(_: T)`() {
+            Self.record("Logic.Ternary.Builder.`Any`.buildExpression(_: T)", expected: 0) {
                 Benchmark.consume(Logic.Ternary.Builder<Bool?>.`Any`.buildExpression(Self.ternaryUnknown))
+            }
+        }
+
+        @Test
+        func `Logic.Ternary.Builder.Any.buildExpression(_: Bool)`() {
+            Self.record("Logic.Ternary.Builder.`Any`.buildExpression(_: Bool)", expected: 0) {
                 Benchmark.consume(Logic.Ternary.Builder<Bool?>.`Any`.buildExpression(Self.ternaryFlag))
             }
         }
@@ -141,9 +153,15 @@
         }
 
         @Test
-        func `Logic.Ternary.Builder.None.buildExpression(_:)`() {
-            Self.record("Logic.Ternary.Builder.None.buildExpression(_:)", expected: 0) {
+        func `Logic.Ternary.Builder.None.buildExpression(_: T)`() {
+            Self.record("Logic.Ternary.Builder.None.buildExpression(_: T)", expected: 0) {
                 Benchmark.consume(Logic.Ternary.Builder<Bool?>.None.buildExpression(Self.ternaryUnknown))
+            }
+        }
+
+        @Test
+        func `Logic.Ternary.Builder.None.buildExpression(_: Bool)`() {
+            Self.record("Logic.Ternary.Builder.None.buildExpression(_: Bool)", expected: 0) {
                 Benchmark.consume(Logic.Ternary.Builder<Bool?>.None.buildExpression(Self.ternaryFlag))
             }
         }
