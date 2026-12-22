@@ -4,6 +4,15 @@ Use this package when a condition can be true, false or not yet known, and the u
 
 Class: atom.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/logic", branch: "main")`
+- `.product(name: "Logic", package: "logic")`
+- `.product(name: "Logic Ternary Builder", package: "logic")`
+- `.product(name: "Logic Test Support", package: "logic")`
+
 ## Products
 
 - `Logic` (library)
@@ -24,11 +33,18 @@ Class: atom.
 
 - `Logic` (enum)
 - `Logic.Ternary` (enum)
+- `Logic.Ternary.Protocol` (protocol)
+
+### Logic_Ternary_Builder
+
 - `Logic.Ternary.Builder` (enum)
 - `Logic.Ternary.Builder.All` (enum)
 - `Logic.Ternary.Builder.Any` (enum)
 - `Logic.Ternary.Builder.None` (enum)
-- `Logic.Ternary.Protocol` (protocol)
+
+### Logic_Test_Support
+
+- `Logic.Ternary.Laws` (enum)
 
 ## Laws
 
