@@ -1,6 +1,5 @@
 extension Logic {
 
-    @frozen
     public enum Ternary {}
 }
 

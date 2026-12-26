@@ -3,7 +3,6 @@ public import Logic_Ternary_Builder
 
 extension Logic.Ternary {
 
-    @frozen
     public enum Laws {}
 }
 

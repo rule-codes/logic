@@ -2,10 +2,9 @@ public import Logic
 
 extension Logic.Ternary {
 
-    @frozen
     public enum Builder<T: Logic.Ternary.`Protocol`> {
 
-        @frozen @resultBuilder
+        @resultBuilder
         public enum All {
 
             @inlinable
@@ -75,7 +74,7 @@ extension Logic.Ternary {
             }
         }
 
-        @frozen @resultBuilder
+        @resultBuilder
         public enum `Any` {
 
             @inlinable
@@ -145,7 +144,7 @@ extension Logic.Ternary {
             }
         }
 
-        @frozen @resultBuilder
+        @resultBuilder
         public enum None {
 
             @inlinable
